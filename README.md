@@ -35,9 +35,20 @@ Show how my household's gas, electric, and water usage changes over time, and wh
 - **Review before saving.** Model output is unconfirmed until approved.
 - **Scripts over prompts.** Validation and database writes happen in tested code. The model never gets admin keys or raw SQL access.
 - **Keep the originals.** Data can be audited and re-extracted later.
-- **Private by default.** Real bills, exports, and secrets stay out of git. Tests use synthetic or redacted samples.
+- **Private by default.** The code is public; the household data is not.
 
 Document parsing happens locally. If Supabase is hosted, extracted data and any uploaded documents are stored in the cloud.
+
+## Privacy
+
+- Real bills, exports, and the watched folder live outside the repo.
+- All sample data is synthetic, generated from scratch rather than redacted.
+- Code, prompts, and tests contain no addresses, account numbers, or meter IDs.
+- Secrets, including the Supabase secret or `service_role` key, are never committed.
+- Row level security is on for every table, document storage is private, and open sign-ups are disabled.
+- The front end requires authentication.
+
+Provider names may appear in parsers and skills.
 
 ## Validation
 
